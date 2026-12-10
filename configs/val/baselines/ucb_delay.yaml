@@ -1,0 +1,176 @@
+base: ../../env_default.yaml
+experiment_id: e5_val_ucb_delay
+la:
+  warmup:
+    mode: vote
+    k: 9
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: /tmp/e5_cache_ucb_delay.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+methods:
+- E5_ucb_delay
+conditions:
+  c0.01__clean:
+    e5.ucb_delay.c: 0.01
+  c0.01__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.01
+  c0.01__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.01
+  c0.01__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.01
+  c0.01__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.01
+  c0.03__clean:
+    e5.ucb_delay.c: 0.03
+  c0.03__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.03
+  c0.03__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.03
+  c0.03__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.03
+  c0.03__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.03
+  c0.05__clean:
+    e5.ucb_delay.c: 0.05
+  c0.05__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.05
+  c0.05__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.05
+  c0.05__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.05
+  c0.05__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.05
+  c0.1__clean:
+    e5.ucb_delay.c: 0.1
+  c0.1__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.1
+  c0.1__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.1
+  c0.1__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.1
+  c0.1__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.1
+  c0.25__clean:
+    e5.ucb_delay.c: 0.25
+  c0.25__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.25
+  c0.25__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.25
+  c0.25__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.25
+  c0.25__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.25
+  c0.5__clean:
+    e5.ucb_delay.c: 0.5
+  c0.5__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 0.5
+  c0.5__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 0.5
+  c0.5__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 0.5
+  c0.5__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 0.5
+  c1.0__clean:
+    e5.ucb_delay.c: 1.0
+  c1.0__noise30:
+    feedback.noise.eta: 0.3
+    e5.ucb_delay.c: 1.0
+  c1.0__noise50:
+    feedback.noise.eta: 0.5
+    e5.ucb_delay.c: 1.0
+  c1.0__delay10:
+    feedback.delay: 10
+    e5.ucb_delay.c: 1.0
+  c1.0__drift:
+    run.schedule: drift
+    e5.ucb_delay.c: 1.0
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+output_root: runs
+results_root: results

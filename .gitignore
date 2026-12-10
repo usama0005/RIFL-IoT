@@ -1,0 +1,23 @@
+# data and run outputs (large, regenerated)
+/data/
+/runs/
+/results/*
+!/results/summary/
+!/results/tables/
+!/results/latex/
+!/results/figures/
+
+# cached LLM answers are shipped; their temporary files are not
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# misc
+.DS_Store
+*.log

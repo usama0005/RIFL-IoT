@@ -1,0 +1,78 @@
+# closed-loop building environment (CityLearn 2023, LSTM dynamics). Learner settings are copied from dev_gated.yaml
+# (frozen on the hydraulic benchmark); nothing here is tuned on this environment.
+base: env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/building_llm_val.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+  omega: 0.99
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+plus:
+  gate: true
+  z: 1.0
+  eps: 0.02
+  gamma: 0.998
+  cd: false
+  cd_lambda: 3.0
+  omega: 0.9
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  mlaae:
+    c: 0.05
+  barbar:
+    lam: 0.001
+  clf_kind: centroid
+building:
+  dataset: citylearn_challenge_2023_phase_1
+  hours: 720
+  w_e: 0.4
+  w_c: 0.6
+  v_max: 3.0
+  band: 2.0
+feedback:
+  sigma_A: 0.03
+  e_B: 0.02
+  e_C: 0.05
+  third_channel: false
+  noise:
+    model: mixed
+    eta: 0.0
+  missing:
+    model: mcar
+    rate: 0.0
+  delay: 0

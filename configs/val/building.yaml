@@ -1,0 +1,84 @@
+base: ../building_base.yaml
+experiment_id: val_building
+methods:
+- B2_plus
+- B4_plus
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+conditions:
+  clean: {}
+  noise50:
+    feedback.noise.eta: 0.5
+  corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  clean__esc:
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  noise50__esc:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  corr30__esc:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split

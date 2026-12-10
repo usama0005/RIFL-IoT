@@ -1,0 +1,138 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+output_root: runs
+results_root: results
+experiment_id: val_halflife
+methods:
+- B4_rifl_iot
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+conditions:
+  h5__clean:
+    temporal_credit.half_life: 5
+  h5__delay5:
+    feedback.delay: 5
+    temporal_credit.half_life: 5
+  h5__delay10:
+    feedback.delay: 10
+    temporal_credit.half_life: 5
+  h5__delay20:
+    feedback.delay: 20
+    temporal_credit.half_life: 5
+  h5__drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+    temporal_credit.half_life: 5
+  h10__clean:
+    temporal_credit.half_life: 10
+  h10__delay5:
+    feedback.delay: 5
+    temporal_credit.half_life: 10
+  h10__delay10:
+    feedback.delay: 10
+    temporal_credit.half_life: 10
+  h10__delay20:
+    feedback.delay: 20
+    temporal_credit.half_life: 10
+  h10__drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+    temporal_credit.half_life: 10
+  h20__clean:
+    temporal_credit.half_life: 20
+  h20__delay5:
+    feedback.delay: 5
+    temporal_credit.half_life: 20
+  h20__delay10:
+    feedback.delay: 10
+    temporal_credit.half_life: 20
+  h20__delay20:
+    feedback.delay: 20
+    temporal_credit.half_life: 20
+  h20__drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+    temporal_credit.half_life: 20
+  h0__clean:
+    temporal_credit.half_life: 0
+  h0__delay5:
+    feedback.delay: 5
+    temporal_credit.half_life: 0
+  h0__delay10:
+    feedback.delay: 10
+    temporal_credit.half_life: 0
+  h0__delay20:
+    feedback.delay: 20
+    temporal_credit.half_life: 0
+  h0__drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+    temporal_credit.half_life: 0

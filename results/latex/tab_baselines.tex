@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Clean} & \textbf{Noise 30} & \textbf{Noise 50} & \textbf{Miss.\ 50} & \textbf{Delay 20} & \textbf{Mixed-hard 30} & \textbf{Adv.\ A 30} & \textbf{Corr.\ 30} & \textbf{Drift} & \textbf{Drift + noise 30}\\
+\midrule
+UCB1 & 84.9 & 50.7 & 42.2 & 46.3 & 87.5 & 70.4 & 3.5 & 34.7 & 71.5 & 49.4\\
+Delay-adjusted UCB & 84.9 & 50.7 & 42.2 & 82.7 & 88.2 & 70.4 & 3.5 & 34.7 & 71.5 & 49.4\\
+Sliding-window UCB & 86.8 & 55.9 & 42.4 & 85.5 & 75.4 & 70.9 & 4.8 & 41.0 & 81.9 & 58.5\\
+Median UCB & 68.7 & 72.2 & 48.6 & 62.9 & 58.9 & 76.0 & 27.3 & 56.6 & 69.8 & 63.5\\
+UCB + $\rho$ & 85.8 & 79.4 & 71.2 & 81.9 & 87.9 & 78.3 & 41.3 & 32.3 & 71.9 & 64.1\\
+TS + $\rho$ & 79.1 & 69.1 & 60.3 & 69.3 & 76.6 & 71.8 & 33.5 & 43.2 & 66.0 & 61.2\\
+Multi-layer elimination & 65.7 & 38.6 & 31.3 & 56.8 & 64.7 & 50.4 & 12.3 & 32.0 & 58.7 & 38.8\\
+Exp3.P & 43.9 & 35.4 & 32.5 & 37.4 & 42.2 & 39.7 & 17.2 & 32.2 & 46.2 & 40.2\\
+BARBAR & 57.1 & 36.0 & 30.9 & 57.4 & 47.6 & 44.9 & 20.3 & 32.3 & 48.3 & 33.1\\
+\midrule
+B4+ (anchored) & \textbf{97.4} & \textbf{97.3} & \textbf{97.1} & \textbf{97.1} & \textbf{97.3} & \textbf{97.2} & \textbf{96.9} & \textbf{94.7} & 78.3 & \textbf{78.0}\\
+B4+esc (with escape) & \textbf{96.6} & \textbf{96.5} & \textbf{95.7} & \textbf{95.9} & \textbf{95.8} & \textbf{96.5} & \textbf{94.6} & \textbf{84.9} & 77.9 & \textbf{78.1}\\
+\bottomrule
+\end{tabular}

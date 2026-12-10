@@ -1,0 +1,143 @@
+# Other LLMs: frozen method, other LLM, test seeds 200-249.
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-3B-Instruct
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+  omega: 0.99
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+plus:
+  gate: true
+  z: 1.0
+  eps: 0.02
+  gamma: 0.998
+  cd: false
+  cd_lambda: 3.0
+  omega: 0.9
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  mlaae:
+    c: 0.05
+  barbar:
+    lam: 0.001
+  median_ucb:
+    c: 0.1
+    window: 50
+    min_pulls: 5
+  clf_kind: centroid
+experiment_id: test_llm_qwen3b
+methods:
+- B0_vanilla
+- B0_vote
+- B4_plus
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 210
+- 211
+- 212
+- 213
+- 214
+- 215
+- 216
+- 217
+- 218
+- 219
+- 220
+- 221
+- 222
+- 223
+- 224
+- 225
+- 226
+- 227
+- 228
+- 229
+- 230
+- 231
+- 232
+- 233
+- 234
+- 235
+- 236
+- 237
+- 238
+- 239
+- 240
+- 241
+- 242
+- 243
+- 244
+- 245
+- 246
+- 247
+- 248
+- 249
+conditions:
+  clean: {}
+  noise30:
+    feedback.noise.eta: 0.3
+  noise50:
+    feedback.noise.eta: 0.5
+  corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  miss50:
+    feedback.missing.rate: 0.5
+  delay20:
+    feedback.delay: 20
+  drift:
+    run.schedule: drift
+  mixedhard_30:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.3
+  targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+  p40_clean:
+    la.prior_noise.rate: 0.4
+  p100_clean:
+    la.prior_noise.rate: 1.0

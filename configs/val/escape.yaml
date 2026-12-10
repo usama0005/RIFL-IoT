@@ -1,0 +1,482 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+  omega: 0.99
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+plus:
+  gate: true
+  z: 1.0
+  eps: 0.02
+  gamma: 0.998
+  cd: false
+  cd_lambda: 3.0
+  omega: 0.9
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  mlaae:
+    c: 0.05
+  barbar:
+    lam: 0.001
+  clf_kind: centroid
+experiment_id: val_escape
+methods:
+- B2_plus
+- B4_plus
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+conditions:
+  good_clean__base: {}
+  good_clean__mean_d15c10:
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  good_clean__split_d10c05:
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_clean__split_d10c10:
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_clean__split_d15c05:
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_clean__split_d15c10:
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_noise50__base:
+    feedback.noise.eta: 0.5
+  good_noise50__mean_d15c10:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  good_noise50__split_d10c05:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_noise50__split_d10c10:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_noise50__split_d15c05:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_noise50__split_d15c10:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p40_clean__base:
+    la.prior_noise.rate: 0.4
+  p40_clean__mean_d15c10:
+    la.prior_noise.rate: 0.4
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  p40_clean__split_d10c05:
+    la.prior_noise.rate: 0.4
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p40_clean__split_d10c10:
+    la.prior_noise.rate: 0.4
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p40_clean__split_d15c05:
+    la.prior_noise.rate: 0.4
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p40_clean__split_d15c10:
+    la.prior_noise.rate: 0.4
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p40_noise50__base:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+  p40_noise50__mean_d15c10:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  p40_noise50__split_d10c05:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p40_noise50__split_d10c10:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p40_noise50__split_d15c05:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p40_noise50__split_d15c10:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p100_clean__base:
+    la.prior_noise.rate: 1.0
+  p100_clean__mean_d15c10:
+    la.prior_noise.rate: 1.0
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  p100_clean__split_d10c05:
+    la.prior_noise.rate: 1.0
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p100_clean__split_d10c10:
+    la.prior_noise.rate: 1.0
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p100_clean__split_d15c05:
+    la.prior_noise.rate: 1.0
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p100_clean__split_d15c10:
+    la.prior_noise.rate: 1.0
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p100_noise50__base:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+  p100_noise50__mean_d15c10:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  p100_noise50__split_d10c05:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p100_noise50__split_d10c10:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  p100_noise50__split_d15c05:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  p100_noise50__split_d15c10:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_chanB50__base:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+  good_chanB50__mean_d15c10:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  good_chanB50__split_d10c05:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_chanB50__split_d10c10:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_chanB50__split_d15c05:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_chanB50__split_d15c10:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_corr30__base:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  good_corr30__mean_d15c10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  good_corr30__split_d10c05:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_corr30__split_d10c10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_corr30__split_d15c05:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_corr30__split_d15c10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_targetedA30__base:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+  good_targetedA30__mean_d15c10:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: mean
+  good_targetedA30__split_d10c05:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_targetedA30__split_d10c10:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split
+  good_targetedA30__split_d15c05:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  good_targetedA30__split_d15c10:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.15
+    plus.explore_z: 0.5
+    plus.explore_cap: 10
+    plus.escape_est: split

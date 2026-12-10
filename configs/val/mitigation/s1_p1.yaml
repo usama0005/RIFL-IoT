@@ -1,0 +1,262 @@
+base: ../../../env_default.yaml
+experiment_id: val_mitigation_s1_p1
+la:
+  warmup:
+    mode: vote
+    k: 9
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: /tmp/e4_cache_s1_p1.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+methods:
+- B4_mitigated
+conditions:
+  m1_z2.0_k3_kh0.0__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k3_kh0.0__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k3_kh0.0__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k3_kh0.0__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k3_kh0.0__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k3_kh0.0__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 3
+    mitigation.m1.kappa_h: 0.0
+  m1_z2.0_k8_kh0.5__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z2.0_k8_kh0.5__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z2.0_k8_kh0.5__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z2.0_k8_kh0.5__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z2.0_k8_kh0.5__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z2.0_k8_kh0.5__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 2.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.5
+  m1_z3.0_k8_kh0.2__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z3.0_k8_kh0.2__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z3.0_k8_kh0.2__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z3.0_k8_kh0.2__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z3.0_k8_kh0.2__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z3.0_k8_kh0.2__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 3.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.2
+  m1_z4.0_k8_kh0.0__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m1_z4.0_k8_kh0.0__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m1_z4.0_k8_kh0.0__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m1_z4.0_k8_kh0.0__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m1_z4.0_k8_kh0.0__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m1_z4.0_k8_kh0.0__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 8
+    mitigation.m1.kappa_h: 0.0
+  m2_both_r0.02__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  m2_both_r0.02__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  m2_both_r0.02__clean:
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  m2_both_r0.02__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  m2_both_r0.02__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  m2_both_r0.02__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+output_root: runs
+results_root: results

@@ -1,0 +1,14 @@
+\begin{tabular}{lcccccccc}\hline
+Variant & corr 10 & corr 30 & corr 50 & clean & noise 30 & noise 50 & drift & drift noise 30 \\\hline
+base & 89.9 & 64.5 & 41.5 & 91.3 & 90.4 & 87.9 & 74.9 & 73.7 \\
+M1 & 90.6 & 72.6 & 38.9 & 91.3 & 89.4 & 86.7 & 73.4 & 71.5 \\
+M2verify r0.01 & 89.9 & 64.6 & 41.5 & 91.3 & 90.4 & 87.9 & 74.9 & 73.4 \\
+M2verify r0.02 & 90.0 & 65.0 & 42.3 & 91.3 & 90.4 & 87.9 & 74.9 & 73.2 \\
+M2verify r0.05 & 90.0 & 65.7 & 42.9 & 91.3 & 90.4 & 88.0 & 74.9 & 73.3 \\
+M2trust r0.01 & 87.5 & 73.2 & 55.8 & 88.0 & 86.5 & 83.7 & 71.3 & 70.1 \\
+M2trust r0.02 & 88.5 & 73.6 & 54.6 & 89.6 & 87.7 & 84.8 & 72.3 & 69.8 \\
+M2trust r0.05 & 89.2 & 73.0 & 53.5 & 90.0 & 88.3 & 85.8 & 72.7 & 71.0 \\
+M1+M2verify r0.05 & 90.5 & 73.7 & 39.3 & 91.3 & 89.6 & 86.9 & 73.6 & 72.1 \\
+M1+M2both r0.05 & 88.8 & 78.3 & 54.2 & 90.0 & 86.9 & 84.3 & 71.8 & 71.0 \\
+\hline\end{tabular}
+% accuracy %, n=50 development seeds; M2trust/M1+M2both violate the validation regression budget

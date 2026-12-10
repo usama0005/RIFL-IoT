@@ -1,0 +1,156 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+output_root: runs
+results_root: results
+coupled:
+  enabled: true
+  fail_reset_prob: 0.7
+  trans:
+    healthy:
+    - - 0.97
+      - 0.03
+      - 0.0
+    - - 0.985
+      - 0.015
+      - 0.0
+    - - 0.99
+      - 0.01
+      - 0.0
+    - - 1.0
+      - 0.0
+      - 0.0
+    degraded:
+    - - 0.0
+      - 0.92
+      - 0.08
+    - - 0.0
+      - 0.98
+      - 0.02
+    - - 0.5
+      - 0.5
+      - 0.0
+    - - 0.95
+      - 0.05
+      - 0.0
+    critical:
+    - - 0.0
+      - 0.0
+      - 1.0
+    - - 0.0
+      - 0.05
+      - 0.95
+    - - 0.3
+      - 0.5
+      - 0.2
+    - - 0.95
+      - 0.05
+      - 0.0
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  barbar:
+    lam: 0.001
+  clf_kind: centroid
+experiment_id: dev_coupled
+methods:
+- B0_vanilla
+- B2_naive
+- B5_blind_mask
+- B4_rifl_iot
+- E5_ucb_delay
+- E5_ucb_rho
+- E5_swucb
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+conditions:
+  clean: {}
+  noise30:
+    feedback.noise.eta: 0.3
+  noise50:
+    feedback.noise.eta: 0.5
+  corr30:
+    feedback.noise.eta: 0.3
+    feedback.noise.model: correlated

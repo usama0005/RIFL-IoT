@@ -1,0 +1,8 @@
+# versions used for the reported results
+numpy==2.3.5
+scipy==1.18.1
+matplotlib==3.11.2
+pyyaml==6.0.3
+# building environment only
+citylearn==3.9.3
+torch==2.13.0

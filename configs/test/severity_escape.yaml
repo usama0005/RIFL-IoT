@@ -1,0 +1,284 @@
+# Frozen configuration, conditions of dev_severity, test seeds 200-249.
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+  omega: 0.99
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+plus:
+  gate: true
+  z: 1.0
+  eps: 0.02
+  gamma: 0.998
+  cd: false
+  cd_lambda: 3.0
+  omega: 0.9
+  explore: direct
+  explore_delta: 0.1
+  explore_z: 0.5
+  explore_cap: 5
+  escape_est: split
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  mlaae:
+    c: 0.05
+  barbar:
+    lam: 0.001
+  clf_kind: centroid
+experiment_id: test_severity_escape
+methods:
+- B2_plus
+- B4_plus
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 210
+- 211
+- 212
+- 213
+- 214
+- 215
+- 216
+- 217
+- 218
+- 219
+- 220
+- 221
+- 222
+- 223
+- 224
+- 225
+- 226
+- 227
+- 228
+- 229
+- 230
+- 231
+- 232
+- 233
+- 234
+- 235
+- 236
+- 237
+- 238
+- 239
+- 240
+- 241
+- 242
+- 243
+- 244
+- 245
+- 246
+- 247
+- 248
+- 249
+conditions:
+  mixedhard_10:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.1
+  rigfault_10:
+    feedback.noise.model: rig_fault
+    feedback.noise.eta: 0.1
+    feedback.noise.rig: &id001
+      offset: 0.325
+      drift: 0.65
+      noise: 0.1625
+      peak: 0.975
+  inrange_shift_10:
+    feedback.noise.model: kind
+    feedback.noise.kind: inrange_shift
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.1
+  jitter_stuck_10:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.1
+  channelB_indep_10:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.1
+  independent_both_10:
+    feedback.noise.model: kind
+    feedback.noise.kind: independent_both
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.1
+  mixedhard_30:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.3
+  rigfault_30:
+    feedback.noise.model: rig_fault
+    feedback.noise.eta: 0.3
+    feedback.noise.rig: *id001
+  inrange_shift_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: inrange_shift
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.3
+  jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+  channelB_indep_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.3
+  independent_both_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: independent_both
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.3
+  mixedhard_50:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.5
+  rigfault_50:
+    feedback.noise.model: rig_fault
+    feedback.noise.eta: 0.5
+    feedback.noise.rig: *id001
+  inrange_shift_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: inrange_shift
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.5
+  jitter_stuck_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.5
+  channelB_indep_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+  independent_both_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: independent_both
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+  sweep_add_spike_0.1:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.1
+    feedback.noise.eta: 0.3
+  sweep_add_spike_0.2:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.2
+    feedback.noise.eta: 0.3
+  sweep_add_spike_0.4:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.3
+  sweep_add_spike_0.6:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.6
+    feedback.noise.eta: 0.3
+  sweep_add_spike_0.8:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.8
+    feedback.noise.eta: 0.3
+  sweep_add_spike_1.0:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 1.0
+    feedback.noise.eta: 0.3
+  sweep_add_spike_1.5:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 1.5
+    feedback.noise.eta: 0.3
+  sweep_stuck_jitter_0:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0
+    feedback.noise.eta: 0.3
+  sweep_stuck_jitter_0.005:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.005
+    feedback.noise.eta: 0.3
+  sweep_stuck_jitter_0.01:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+  sweep_stuck_jitter_0.02:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.02
+    feedback.noise.eta: 0.3
+  sweep_stuck_jitter_0.05:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+  sweep_shift_0.1:
+    feedback.noise.model: kind
+    feedback.noise.kind: shift
+    feedback.noise.param: 0.1
+    feedback.noise.eta: 0.3
+  sweep_shift_0.2:
+    feedback.noise.model: kind
+    feedback.noise.kind: shift
+    feedback.noise.param: 0.2
+    feedback.noise.eta: 0.3
+  sweep_shift_0.3:
+    feedback.noise.model: kind
+    feedback.noise.kind: shift
+    feedback.noise.param: 0.3
+    feedback.noise.eta: 0.3
+  sweep_shift_0.5:
+    feedback.noise.model: kind
+    feedback.noise.kind: shift
+    feedback.noise.param: 0.5
+    feedback.noise.eta: 0.3

@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Clean}} & \multicolumn{3}{c}{\textbf{Noise 50}} & \multicolumn{3}{c}{\textbf{Correlated 30}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Method} & Reward & Viol.\,\% & kWh & Reward & Viol.\,\% & kWh & Reward & Viol.\,\% & kWh\\
+\midrule
+Unadapted LLM & 0.826 & 33.7 & 1285 & 0.826 & 33.7 & 1285 & 0.826 & 33.7 & 1285\\
+Vote prior & 0.760 & 43.6 & 905 & 0.760 & 43.6 & 905 & 0.760 & 43.6 & 905\\
+B2+ & 0.823 & 41.7 & 603 & 0.809 & 43.7 & 603 & 0.785 & 47.6 & 529\\
+B4+ & 0.832 & 39.8 & 606 & 0.817 & 41.9 & 572 & 0.797 & 45.6 & 553\\
+B2+esc & 0.883 & 30.8 & 675 & 0.848 & 36.1 & 666 & 0.856 & 36.5 & 624\\
+B4+esc & 0.880 & 30.9 & 677 & 0.863 & 33.6 & 665 & 0.863 & 34.1 & 661\\
+\bottomrule
+\end{tabular}

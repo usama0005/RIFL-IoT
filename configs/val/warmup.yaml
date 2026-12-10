@@ -1,0 +1,158 @@
+base: ../env_default.yaml
+experiment_id: val_warmup
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+methods:
+- B2_naive
+- B5_blind_mask
+- B4_rifl_iot
+conditions:
+  clean_base: {}
+  drift_base:
+    run.schedule: drift
+  clean_vote3:
+    la.warmup.mode: vote
+    la.warmup.k: 3
+  drift_vote3:
+    la.warmup.mode: vote
+    la.warmup.k: 3
+    run.schedule: drift
+  clean_vote5:
+    la.warmup.mode: vote
+    la.warmup.k: 5
+  drift_vote5:
+    la.warmup.mode: vote
+    la.warmup.k: 5
+    run.schedule: drift
+  clean_vote9:
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  drift_vote9:
+    la.warmup.mode: vote
+    la.warmup.k: 9
+    run.schedule: drift
+  clean_vote15:
+    la.warmup.mode: vote
+    la.warmup.k: 15
+  drift_vote15:
+    la.warmup.mode: vote
+    la.warmup.k: 15
+    run.schedule: drift
+  clean_force1:
+    la.warmup.mode: force
+    la.warmup.m: 1
+  drift_force1:
+    la.warmup.mode: force
+    la.warmup.m: 1
+    run.schedule: drift
+  clean_force2:
+    la.warmup.mode: force
+    la.warmup.m: 2
+  drift_force2:
+    la.warmup.mode: force
+    la.warmup.m: 2
+    run.schedule: drift
+  clean_force5:
+    la.warmup.mode: force
+    la.warmup.m: 5
+  drift_force5:
+    la.warmup.mode: force
+    la.warmup.m: 5
+    run.schedule: drift
+  clean_omega0:
+    la.omega: 0.0
+  drift_omega0:
+    la.omega: 0.0
+    run.schedule: drift
+  clean_omega025:
+    la.omega: 0.25
+  drift_omega025:
+    la.omega: 0.25
+    run.schedule: drift
+  clean_pmin003:
+    la.p_min: 0.03
+  drift_pmin003:
+    la.p_min: 0.03
+    run.schedule: drift
+  clean_pmin005:
+    la.p_min: 0.05
+  drift_pmin005:
+    la.p_min: 0.05
+    run.schedule: drift
+  clean_optim:
+    la.dhat_init: 1.0
+  drift_optim:
+    la.dhat_init: 1.0
+    run.schedule: drift
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+output_root: runs
+results_root: results
+la:
+  warmup:
+    mode: none
+    k: 5
+    m: 2

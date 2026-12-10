@@ -1,0 +1,290 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+experiment_id: val_detection
+methods:
+- B4_rifl_iot
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+conditions:
+  k0_s0.0__clean:
+    reliability.win_k: 0
+    reliability.win_std: 0.0
+  k0_s0.0__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 0
+    reliability.win_std: 0.0
+  k0_s0.0__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 0
+    reliability.win_std: 0.0
+  k0_s0.0__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 0
+    reliability.win_std: 0.0
+  k4_s0.008__clean:
+    reliability.win_k: 4
+    reliability.win_std: 0.008
+  k4_s0.008__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.008
+  k4_s0.008__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.008
+  k4_s0.008__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.008
+  k4_s0.012__clean:
+    reliability.win_k: 4
+    reliability.win_std: 0.012
+  k4_s0.012__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.012
+  k4_s0.012__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.012
+  k4_s0.012__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.012
+  k4_s0.02__clean:
+    reliability.win_k: 4
+    reliability.win_std: 0.02
+  k4_s0.02__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.02
+  k4_s0.02__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.02
+  k4_s0.02__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 4
+    reliability.win_std: 0.02
+  k6_s0.008__clean:
+    reliability.win_k: 6
+    reliability.win_std: 0.008
+  k6_s0.008__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.008
+  k6_s0.008__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.008
+  k6_s0.008__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.008
+  k6_s0.012__clean:
+    reliability.win_k: 6
+    reliability.win_std: 0.012
+  k6_s0.012__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.012
+  k6_s0.012__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.012
+  k6_s0.012__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.012
+  k6_s0.02__clean:
+    reliability.win_k: 6
+    reliability.win_std: 0.02
+  k6_s0.02__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.02
+  k6_s0.02__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.02
+  k6_s0.02__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 6
+    reliability.win_std: 0.02
+  k8_s0.008__clean:
+    reliability.win_k: 8
+    reliability.win_std: 0.008
+  k8_s0.008__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.008
+  k8_s0.008__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.008
+  k8_s0.008__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.008
+  k8_s0.012__clean:
+    reliability.win_k: 8
+    reliability.win_std: 0.012
+  k8_s0.012__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.012
+  k8_s0.012__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.012
+  k8_s0.012__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.012
+  k8_s0.02__clean:
+    reliability.win_k: 8
+    reliability.win_std: 0.02
+  k8_s0.02__noise30:
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.02
+  k8_s0.02__jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.02
+  k8_s0.02__stuck_jitter0.05_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: stuck_jitter
+    feedback.noise.param: 0.05
+    feedback.noise.eta: 0.3
+    reliability.win_k: 8
+    reliability.win_std: 0.02

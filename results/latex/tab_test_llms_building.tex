@@ -1,0 +1,16 @@
+\begin{tabular}{lllccc}\hline
+LLM & Method & Feedback & Reward & Viol. (\%) & kWh \\\hline
+Qwen2.5-7B (AWQ) & LLM & clean & 0.826 & 33.7 & 1285 \\
+Qwen2.5-7B (AWQ) & Vote & clean & 0.760 & 43.6 & 905 \\
+Qwen2.5-7B (AWQ) & B4+ & clean & 0.832 & 39.8 & 606 \\
+Qwen2.5-7B (AWQ) & B4+ & clean esc & 0.880 & 30.9 & 677 \\
+Qwen2.5-7B (AWQ) & B4+ & noise50 & 0.817 & 41.9 & 572 \\
+Qwen2.5-7B (AWQ) & B4+ & noise50 esc & 0.863 & 33.6 & 665 \\
+Qwen2.5-1.5B & LLM & clean & 0.527 & 80.5 & 96 \\
+Qwen2.5-1.5B & Vote & clean & 0.544 & 79.1 & 222 \\
+Qwen2.5-1.5B & B4+ & clean & 0.754 & 51.5 & 628 \\
+Qwen2.5-1.5B & B4+ & clean esc & 0.791 & 46.6 & 693 \\
+Qwen2.5-1.5B & B4+ & noise50 & 0.661 & 63.5 & 428 \\
+Qwen2.5-1.5B & B4+ & noise50 esc & 0.684 & 60.7 & 505 \\
+\hline\end{tabular}
+% building test, seeds 200-249, frozen method, only the LLM changes

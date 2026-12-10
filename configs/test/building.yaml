@@ -1,0 +1,90 @@
+# FROZEN test suite. Building, TEST dataset with seeded 30-day windows, test seeds 200-249.
+base: ../building_base.yaml
+experiment_id: test_building
+methods:
+- B2_plus
+- B4_plus
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 210
+- 211
+- 212
+- 213
+- 214
+- 215
+- 216
+- 217
+- 218
+- 219
+- 220
+- 221
+- 222
+- 223
+- 224
+- 225
+- 226
+- 227
+- 228
+- 229
+- 230
+- 231
+- 232
+- 233
+- 234
+- 235
+- 236
+- 237
+- 238
+- 239
+- 240
+- 241
+- 242
+- 243
+- 244
+- 245
+- 246
+- 247
+- 248
+- 249
+conditions:
+  clean: {}
+  noise50:
+    feedback.noise.eta: 0.5
+  corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  clean__esc:
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  noise50__esc:
+    feedback.noise.eta: 0.5
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+  corr30__esc:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    plus.explore: direct
+    plus.explore_delta: 0.1
+    plus.explore_z: 0.5
+    plus.explore_cap: 5
+    plus.escape_est: split
+building:
+  dataset: citylearn_challenge_2023_phase_2_online_evaluation_1
+  window: seeded
+llm:
+  cache_path: cache/building_llm_test.sqlite

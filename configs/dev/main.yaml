@@ -1,0 +1,206 @@
+base: ../env_default.yaml
+experiment_id: dev_main
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+methods:
+- B0_vanilla
+- B2_naive
+- B5_blind_mask
+- B4_rifl_iot
+conditions:
+  vote_clean:
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_noise10:
+    feedback.noise.eta: 0.1
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_noise30:
+    feedback.noise.eta: 0.3
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_noise50:
+    feedback.noise.eta: 0.5
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_conflict30:
+    feedback.conflict_q: 0.3
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_miss10:
+    feedback.missing.rate: 0.1
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_miss30:
+    feedback.missing.rate: 0.3
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_miss50:
+    feedback.missing.rate: 0.5
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_delay1:
+    feedback.delay: 1
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_delay5:
+    feedback.delay: 5
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_delay10:
+    feedback.delay: 10
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_delay20:
+    feedback.delay: 20
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_drift:
+    run.schedule: drift
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  vote_drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+    la.warmup.mode: vote
+    la.warmup.k: 9
+  base_clean: {}
+  base_noise10:
+    feedback.noise.eta: 0.1
+  base_noise30:
+    feedback.noise.eta: 0.3
+  base_noise50:
+    feedback.noise.eta: 0.5
+  base_corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+  base_corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  base_corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+  base_symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+  base_conflict30:
+    feedback.conflict_q: 0.3
+  base_miss10:
+    feedback.missing.rate: 0.1
+  base_miss30:
+    feedback.missing.rate: 0.3
+  base_miss50:
+    feedback.missing.rate: 0.5
+  base_delay1:
+    feedback.delay: 1
+  base_delay5:
+    feedback.delay: 5
+  base_delay10:
+    feedback.delay: 10
+  base_delay20:
+    feedback.delay: 20
+  base_drift:
+    run.schedule: drift
+  base_drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+  base_drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+output_root: runs
+results_root: results
+la:
+  warmup:
+    mode: none
+    k: 9
+    m: 2

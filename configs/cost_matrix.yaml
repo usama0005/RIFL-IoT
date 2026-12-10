@@ -1,0 +1,6 @@
+# Cost of one decision, defined once. "Wrong" = action != oracle action for the true context/phase.
+# Actions: 0 CONTINUE, 1 DERATE, 2 SCHEDULE_MAINTENANCE, 3 SHUTDOWN_REPAIR. Contexts: 0 healthy, 1 degraded, 2 critical.
+correct: 0
+wrong_continue_on_critical: 10
+wrong_other_on_critical: 3
+wrong_elsewhere: 1

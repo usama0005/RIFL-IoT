@@ -1,0 +1,1284 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+output_root: runs
+results_root: results
+plus:
+  gate: true
+temporal_credit:
+  half_life: 0
+experiment_id: val_vote
+methods:
+- B2_vote
+- B5_vote
+- B4_vote
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+conditions:
+  om0.75_z1.0_e0.02_g0.99_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.02_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z1.0_e0.05_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.02_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__clean:
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.75_z2.0_e0.05_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.75
+    plus.omega: 0.75
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.02_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z1.0_e0.05_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 1.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.02_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.02
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.99_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.99
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__clean:
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__noise30:
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__noise50:
+    feedback.noise.eta: 0.5
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__drift:
+    run.schedule: drift
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__delay10:
+    feedback.delay: 10
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false
+  om0.9_z2.0_e0.05_g0.998_off__targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+    la.omega: 0.9
+    plus.omega: 0.9
+    plus.z: 2.0
+    plus.eps: 0.05
+    plus.gamma: 0.998
+    plus.cd: false

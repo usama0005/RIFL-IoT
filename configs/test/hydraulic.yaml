@@ -1,0 +1,273 @@
+# FROZEN test suite (FINAL_CONFIGURATION_FROZEN). Hydraulic main, test seeds 200-249, no escape.
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+  omega: 0.99
+output_root: runs
+results_root: results
+temporal_credit:
+  half_life: 0
+plus:
+  gate: true
+  z: 1.0
+  eps: 0.02
+  gamma: 0.998
+  cd: false
+  cd_lambda: 3.0
+  omega: 0.9
+e5:
+  ucb1:
+    c: 0.1
+  ucb_delay:
+    c: 0.1
+  ucb_rho:
+    c: 0.1
+  swucb:
+    c: 0.05
+    window: 100
+  ts:
+    prior: 2.0
+  ts_rho:
+    prior: 2.0
+  exp3p:
+    eta: 0.2
+    gamma: 0.3
+    bonus: 0.0
+  mlaae:
+    c: 0.05
+  barbar:
+    lam: 0.001
+  median_ucb:
+    c: 0.1
+    window: 50
+    min_pulls: 5
+  clf_kind: centroid
+experiment_id: test_hydraulic
+methods:
+- B0_vanilla
+- B0_vote
+- B2_naive
+- B5_blind_mask
+- B4_rifl_iot
+- B2_plus
+- B5_plus
+- B4_plus
+- E5_ucb1
+- E5_swucb
+- E5_ucb_rho
+- E5_ts_rho
+- E5_exp3p
+- E5_barbar
+- E5_mlaae
+- RIFL_learn
+- E5_ucb_delay
+- E5_median_ucb
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 210
+- 211
+- 212
+- 213
+- 214
+- 215
+- 216
+- 217
+- 218
+- 219
+- 220
+- 221
+- 222
+- 223
+- 224
+- 225
+- 226
+- 227
+- 228
+- 229
+- 230
+- 231
+- 232
+- 233
+- 234
+- 235
+- 236
+- 237
+- 238
+- 239
+- 240
+- 241
+- 242
+- 243
+- 244
+- 245
+- 246
+- 247
+- 248
+- 249
+conditions:
+  clean: {}
+  noise10:
+    feedback.noise.eta: 0.1
+  noise30:
+    feedback.noise.eta: 0.3
+  noise50:
+    feedback.noise.eta: 0.5
+  corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+  corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+  symrep100:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+  conflict30:
+    feedback.conflict_q: 0.3
+  miss10:
+    feedback.missing.rate: 0.1
+  miss30:
+    feedback.missing.rate: 0.3
+  miss50:
+    feedback.missing.rate: 0.5
+  delay1:
+    feedback.delay: 1
+  delay5:
+    feedback.delay: 5
+  delay10:
+    feedback.delay: 10
+  delay20:
+    feedback.delay: 20
+  drift:
+    run.schedule: drift
+  drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+  drift_delay10:
+    run.schedule: drift
+    feedback.delay: 10
+  mixedhard_30:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.3
+  rigfault_30:
+    feedback.noise.model: rig_fault
+    feedback.noise.eta: 0.3
+    feedback.noise.rig: &id001
+      offset: 0.325
+      drift: 0.65
+      noise: 0.1625
+      peak: 0.975
+  mixedhard_50:
+    feedback.noise.model: mixed_hard
+    feedback.noise.eta: 0.5
+  rigfault_50:
+    feedback.noise.model: rig_fault
+    feedback.noise.eta: 0.5
+    feedback.noise.rig: *id001
+  inrange_shift_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: inrange_shift
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.3
+  jitter_stuck_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: jitter_stuck
+    feedback.noise.param: 0.01
+    feedback.noise.eta: 0.3
+  independent_both_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: independent_both
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+  channelB_indep_50:
+    feedback.noise.model: kind
+    feedback.noise.kind: channelB_indep
+    feedback.noise.param: 0.0
+    feedback.noise.eta: 0.5
+  add_spike_30:
+    feedback.noise.model: kind
+    feedback.noise.kind: add_spike
+    feedback.noise.param: 0.4
+    feedback.noise.eta: 0.3
+  clean_ref:
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  noise50_ref:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  drift_ref:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  corr10_ref:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  corr30_ref:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  corr50_ref:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  symrep100_ref:
+    feedback.noise.model: symmetric_flip
+    feedback.noise.eta: 1.0
+    mitigation.m2.ref_rate: 0.05
+    plus.debias: true
+  targeted_10:
+    feedback.noise.model: targeted
+    feedback.noise.eta: 0.1
+  targeted_30:
+    feedback.noise.model: targeted
+    feedback.noise.eta: 0.3
+  targeted_A_10:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.1
+  targeted_A_30:
+    feedback.noise.model: targeted_A
+    feedback.noise.eta: 0.3
+  p40_clean:
+    la.prior_noise.rate: 0.4
+  p40_noise50:
+    la.prior_noise.rate: 0.4
+    feedback.noise.eta: 0.5
+  p100_clean:
+    la.prior_noise.rate: 1.0
+  p100_noise50:
+    la.prior_noise.rate: 1.0
+    feedback.noise.eta: 0.5

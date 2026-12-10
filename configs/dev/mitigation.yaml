@@ -1,0 +1,556 @@
+base: ../env_default.yaml
+data:
+  source: uci_hydraulic
+  root: data/uci_hydraulic
+  calib_frac: 0.5
+  split_seed: 12345
+  stable_only: false
+llm:
+  backend: openai_compat
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct-AWQ
+  api_key_env: null
+  cache_path: cache/hydraulic_llm.sqlite
+  gen:
+    temperature: 0.0
+    max_tokens: 256
+    seed: 0
+la:
+  warmup:
+    mode: vote
+    k: 9
+output_root: runs
+results_root: results
+experiment_id: dev_mitigation
+methods:
+- B4_mitigated
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+conditions:
+  base__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+  base__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+  base__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+  base__clean: {}
+  base__noise30:
+    feedback.noise.eta: 0.3
+  base__noise50:
+    feedback.noise.eta: 0.5
+  base__drift:
+    run.schedule: drift
+  base__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+  M1__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M1__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+  M2verify_r0.01__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__clean:
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.01__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2trust_r0.01__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__clean:
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.01__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.01
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2verify_r0.02__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__clean:
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.02__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2trust_r0.02__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__clean:
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.02__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.02
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2verify_r0.05__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__clean:
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2verify_r0.05__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M2trust_r0.05__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__clean:
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__drift:
+    run.schedule: drift
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M2trust_r0.05__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: false
+  M1+M2verify_r0.05__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2verify_r0.05__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: false
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__corr10:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.1
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__corr30:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__corr50:
+    feedback.noise.model: correlated
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__clean:
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__noise30:
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__noise50:
+    feedback.noise.eta: 0.5
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__drift:
+    run.schedule: drift
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true
+  M1+M2both_r0.05__drift_noise30:
+    run.schedule: drift
+    feedback.noise.eta: 0.3
+    mitigation.m1.on: true
+    mitigation.m1.z: 4.0
+    mitigation.m1.k: 5
+    mitigation.m1.kappa_h: 0.5
+    mitigation.m2.ref_rate: 0.05
+    mitigation.m2.trust: true
+    mitigation.m2.verify: true

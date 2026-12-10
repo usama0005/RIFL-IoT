@@ -1,0 +1,32 @@
+\begin{tabular}{llcccccccc}\hline
+LLM & Condition & LLM & Vote & B4+ & B4+esc & esc$-$LLM & esc$-$Vote & parse fail (\%) \\\hline
+Qwen2.5-7B (AWQ) & clean & 87.0 & 93.9 & 97.4 & 96.6 & +9.6$^{\ast\ast}$ & +2.7$^{\ast\ast}$ & 0.0 \\
+ & noise50 & 87.0 & 93.9 & 97.1 & 95.7 & +8.7$^{\ast\ast}$ & +1.9$^{\ast\ast}$ &  \\
+ & corr30 & 87.0 & 93.9 & 94.7 & 84.9 & -2.1 & -8.9$^{\ast\ast}$ &  \\
+ & drift & 73.4 & 76.4 & 78.3 & 77.9 & +4.5$^{\ast\ast}$ & +1.4 &  \\
+ & p40 clean & 87.0 & 59.2 & 66.2 & 81.2 & -5.8 & +22.1$^{\ast\ast}$ &  \\
+ & p100 clean & 87.0 & 2.1 & 12.2 & 54.3 & -32.7$^{\ast\ast}$ & +52.2$^{\ast\ast}$ &  \\
+\hline
+Qwen2.5-3B & clean & 59.2 & 59.1 & 61.3 & 75.7 & +16.5$^{\ast\ast}$ & +16.7$^{\ast\ast}$ & 0.0 \\
+ & noise50 & 59.2 & 59.1 & 59.6 & 63.5 & +4.3 & +4.4 &  \\
+ & corr30 & 59.2 & 59.1 & 57.9 & 54.2 & -5.0$^{\ast\ast}$ & -4.8$^{\ast\ast}$ &  \\
+ & drift & 69.1 & 69.1 & 69.1 & 71.4 & +2.3$^{\ast\ast}$ & +2.3$^{\ast\ast}$ &  \\
+ & p40 clean & 59.2 & 46.0 & 50.4 & 70.4 & +11.2 & +24.4$^{\ast\ast}$ &  \\
+ & p100 clean & 59.2 & 14.0 & 19.1 & 54.2 & -5.0 & +40.2$^{\ast\ast}$ &  \\
+\hline
+Qwen2.5-1.5B & clean & 68.1 & 68.1 & 67.9 & 66.0 & -2.1$^{\ast\ast}$ & -2.1$^{\ast\ast}$ & 0.0 \\
+ & noise50 & 68.1 & 68.1 & 67.9 & 64.9 & -3.1$^{\ast\ast}$ & -3.1$^{\ast\ast}$ &  \\
+ & corr30 & 68.1 & 68.1 & 66.3 & 59.3 & -8.7$^{\ast\ast}$ & -8.7$^{\ast\ast}$ &  \\
+ & drift & 68.8 & 68.8 & 68.7 & 67.8 & -1.1$^{\ast\ast}$ & -1.1$^{\ast\ast}$ &  \\
+ & p40 clean & 68.1 & 46.2 & 48.0 & 52.6 & -15.5$^{\ast\ast}$ & +6.4$^{\ast\ast}$ &  \\
+ & p100 clean & 68.1 & 13.9 & 17.8 & 29.9 & -38.2$^{\ast\ast}$ & +15.9$^{\ast\ast}$ &  \\
+\hline
+Llama-3.1-8B (FP8) & clean & 53.5 & 56.2 & 58.6 & 76.3 & +22.9$^{\ast\ast}$ & +20.2$^{\ast\ast}$ & 0.0 \\
+ & noise50 & 53.5 & 56.2 & 58.8 & 63.4 & +9.9$^{\ast\ast}$ & +7.2 &  \\
+ & corr30 & 53.5 & 56.2 & 47.6 & 46.6 & -6.9$^{\ast\ast}$ & -9.6$^{\ast\ast}$ &  \\
+ & drift & 63.6 & 66.2 & 68.8 & 71.6 & +8.0$^{\ast\ast}$ & +5.4$^{\ast\ast}$ &  \\
+ & p40 clean & 53.5 & 45.2 & 50.2 & 71.3 & +17.8$^{\ast\ast}$ & +26.0$^{\ast\ast}$ &  \\
+ & p100 clean & 53.5 & 15.8 & 25.9 & 58.5 & +5.0 & +42.7$^{\ast\ast}$ &  \\
+\hline
+\end{tabular}
+% accuracy %, test seeds 200-249, frozen method, only the LLM changes; paired Wilcoxon, Holm over conditions per model and contrast

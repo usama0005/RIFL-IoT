@@ -1,0 +1,16 @@
+\begin{tabular}{llccc}\hline
+Feedback & Contrast & $\Delta$ reward & $\Delta$ viol. (pts) & $\Delta$ kWh \\\hline
+clean & vs LLM & +0.058$^{\ast\ast}$ (50/0/0) & -4.2$^{\ast\ast}$ (2/0/48) & -585.7$^{\ast\ast}$ (0/0/50) \\
+clean & vs Vote & +0.260$^{\ast\ast}$ (50/0/0) & -19.1$^{\ast\ast}$ (0/0/50) & -2136.9$^{\ast\ast}$ (0/0/50) \\
+clean & vs B4+ & +0.055$^{\ast\ast}$ (50/0/0) & -10.6$^{\ast\ast}$ (0/0/50) & +95.9$^{\ast\ast}$ (42/0/8) \\
+clean & vs B2+esc & +0.001 (28/0/22) & -0.3 (24/0/26) & +9.3 (35/0/15) \\
+corr30 & vs LLM & +0.039$^{\ast\ast}$ (48/0/2) & -1.4$^{\ast}$ (17/0/33) & -630.6$^{\ast\ast}$ (0/0/50) \\
+corr30 & vs Vote & +0.241$^{\ast\ast}$ (50/0/0) & -16.3$^{\ast\ast}$ (0/0/50) & -2181.7$^{\ast\ast}$ (0/0/50) \\
+corr30 & vs B4+ & +0.080$^{\ast\ast}$ (50/0/0) & -15.1$^{\ast\ast}$ (0/0/50) & +139.0$^{\ast\ast}$ (46/0/4) \\
+corr30 & vs B2+esc & +0.009$^{\ast}$ (34/0/16) & -3.3$^{\ast\ast}$ (11/0/39) & +29.8 (32/0/18) \\
+noise50 & vs LLM & +0.033$^{\ast\ast}$ (48/0/2) & -0.7$^{\ast}$ (17/1/32) & -642.6$^{\ast\ast}$ (0/0/50) \\
+noise50 & vs Vote & +0.235$^{\ast\ast}$ (50/0/0) & -15.6$^{\ast\ast}$ (0/0/50) & -2193.7$^{\ast\ast}$ (0/0/50) \\
+noise50 & vs B4+ & +0.048$^{\ast\ast}$ (44/0/6) & -9.5$^{\ast\ast}$ (7/0/43) & +85.5$^{\ast\ast}$ (36/0/14) \\
+noise50 & vs B2+esc & +0.029$^{\ast\ast}$ (40/0/10) & -5.8$^{\ast\ast}$ (11/0/39) & +1.6 (26/0/24) \\
+\hline\end{tabular}
+% B4+esc minus comparator, paired over validation seeds 100-149, W/T/L in brackets (wins = higher value; for viol. and kWh lower is better); * p<0.05, ** p<0.01, Wilcoxon, Holm over conditions per (contrast, metric)
